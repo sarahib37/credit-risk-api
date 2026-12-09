@@ -12,6 +12,19 @@ app = FastAPI(
     version="1.0.0"
 )
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        # "https://YOUR-FRONTEND-DOMAIN.vercel.app",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 model = joblib.load("models/credit_risk_model.pkl")
 feature_names = joblib.load("models/feature_names.pkl")
 

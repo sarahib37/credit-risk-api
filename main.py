@@ -18,7 +18,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "https://credit-risk-liart.vercel.app/",
+        "https://credit-risk-liart.vercel.app",
     ],
     allow_credentials=False,
     allow_methods=["*"],
